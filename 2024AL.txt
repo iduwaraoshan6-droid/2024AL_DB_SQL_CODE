@@ -1,0 +1,53 @@
+create table  CUSTOMER(
+    Cid varchar (4) not null,
+    Cfname   char (20) not null,
+    Csname char (20) not null,
+    primary key (Cid));
+
+
+
+
+create table CUSTOMER_PHONE (
+     Cid varchar (4) not null,
+     cphone  char (20) not null,
+     primary key (Cid, cphone   ));
+
+
+create table VEHICLE (
+    Vno varchar (4) not null,
+     Vmodel char (20) not null,
+     Cid  varchar (4) NOT NULL,
+     PRIMARY KEY (Vno),
+     FOREIGN KEY (Cid) REFERENCES CUSTOMER(Cid));
+
+create table  EMPLOYEE(
+     Eno varchar (4) not null,
+    Ename char(4) not null,
+    Eposition char(20)  not null,
+    Etype char (20) not null,
+     primary key (Eno));
+
+create table PETROL(
+     Pid varchar (4) not null,
+    Pprice char (6) not null,
+     primary key (Pid));
+
+
+CREATE TABLE SELLS (
+    Eno VARCHAR(4) NOT NULL,
+    Pid VARCHAR(4) NOT NULL,
+    PRIMARY KEY (Eno, Pid),
+    FOREIGN KEY (Eno) REFERENCES EMPLOYEE(Eno),
+    FOREIGN KEY (Pid) REFERENCES PETROL(Pid)
+);
+
+
+
+create table PURCHASES(
+    Vno varchar(4) not null,
+     pid  varchar (4) not null,
+     Sdate char(20) not null,
+     Sqty char(20) not null,
+    PRIMARY KEY (Vno, Pid, Sdate)
+     foreign key (Vno) references  VEHICLE (Vno),
+     foreign key (Pid) references PETRRIl(Pid));
